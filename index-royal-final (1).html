@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07050b">
+<title>Surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+Bengali:wght@400;600;700&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05040a;color:#fff}
+body{font-family:'Noto Serif Bengali',serif}
+.page{position:absolute;inset:0;width:100%;height:100dvh;overflow:hidden}
+#page1{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#29203a 0%,#100d1b 48%,#030308 100%)}
+.ambient{position:absolute;inset:0;background:
+ radial-gradient(1px 1px at 12% 22%,#fff,transparent),
+ radial-gradient(2px 2px at 80% 33%,#ffe2a0,transparent),
+ radial-gradient(1px 1px at 45% 78%,#fff,transparent);
+ background-size:190px 220px;opacity:.42;animation:ambientMove 12s linear infinite}
+@keyframes ambientMove{to{background-position:190px 220px}}
+.form{position:relative;z-index:2;width:min(86vw,390px);display:grid;gap:13px}
+.form input{height:58px;border:1px solid #d8b96c88;border-radius:15px;background:#ffffff09;color:#fff;text-align:center;padding:0 18px;font:1rem 'Noto Serif Bengali',serif;outline:none;backdrop-filter:blur(12px)}
+.form input:focus{border-color:#ffe3a0;box-shadow:0 0 0 3px #f5d48b20}
+.form button{height:56px;border:1px solid #f8d993;border-radius:15px;background:linear-gradient(120deg,#fff0b5,#d09a4d,#ffedb0);color:#261707;font:800 1rem Cinzel,serif;letter-spacing:.2em;cursor:pointer;box-shadow:0 8px 30px #d7a34a38}
+/* Royal doors */
+#page2{display:none;background:radial-gradient(ellipse at center,#24121a,#050309 75%)}
+#page2.active{display:block}
+.door-stage{position:absolute;inset:0;perspective:1800px;z-index:5}
+.door{position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;transition:transform 2.65s cubic-bezier(.72,.02,.16,1);background:
+ linear-gradient(90deg,#12070d 0%,#3c1519 7%,#7b3c25 17%,#35121a 28%,#92512b 49%,#3b171b 72%,#160910 100%);
+ box-shadow:inset 0 0 0 3px #f5d994,inset 0 0 0 9px #39151a,inset 0 0 0 13px #c28a42,0 0 40px #000}
+.door.left{left:0;transform-origin:left center;border-right:2px solid #ffe4a1}
+.door.right{right:0;transform-origin:right center;border-left:2px solid #ffe4a1}
+.door:before{content:"";position:absolute;inset:4% 7%;border:2px solid #f5d994;border-radius:46% 46% 7px 7px / 18% 18% 2px 2px;box-shadow:inset 0 0 0 5px #35141a,inset 0 0 0 8px #d1a052,0 0 20px #ffd98955;background:
+ repeating-linear-gradient(0deg,transparent 0 22%,#f4ce7b12 22.4% 23%,transparent 23.4% 46%)}
+.door:after{content:"♛";position:absolute;top:13%;left:50%;transform:translateX(-50%);font:clamp(3rem,14vw,5.5rem) Georgia,serif;color:#ffe9ad;text-shadow:0 0 12px #ffd15d,0 0 35px #d38a32}
+.door.right:after{content:"✦"}
+.ornament{position:absolute;top:42%;left:50%;transform:translateX(-50%);width:clamp(44px,13vw,70px);aspect-ratio:1;border-radius:50%;border:4px double #ffe6a4;background:radial-gradient(circle,#f7dfa0,#8e5727 58%,#260d14);display:grid;place-items:center;color:#fff1c3;font-size:1.6rem;box-shadow:0 0 20px #ffd56a88}
+.left .ornament{left:auto;right:5%}.right .ornament{left:5%;transform:none}
+.open .door.left{transform:translateX(-103%) rotateY(-17deg)}
+.open .door.right{transform:translateX(103%) rotateY(17deg)}
+/* Exact uploaded clip is played without edits */
+#effectArea{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;opacity:0;transition:opacity .9s 1.6s;z-index:1;padding:0 0 env(safe-area-inset-bottom)}
+#page2.open #effectArea{opacity:1}
+#effectVideo{width:100%;height:auto;max-height:72dvh;object-fit:contain;background:#000;display:block}
+.personal{position:absolute;left:0;right:0;bottom:0;z-index:2;text-align:center;padding:7px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#09050de8 18%,#09050df5);opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.personal.show{opacity:1;transform:none}
+.person{font-size:clamp(1.35rem,6vw,2.2rem);font-weight:700;color:#ffdb91;text-shadow:0 0 18px #f4b64d88;overflow-wrap:anywhere}
+.poem{font-size:clamp(.78rem,3.3vw,.98rem);line-height:1.55;color:#fff0df;margin:2px 0 0}
+@media(max-height:620px){#effectVideo{max-height:64dvh}.personal{padding-top:4px}.poem{line-height:1.35}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<section class="page" id="page1">
+ <div class="ambient"></div>
+ <form class="form" id="nameForm">
+  <input id="nameInput" aria-label="নাম" autocomplete="name" maxlength="48" required>
+  <button type="submit">GO</button>
+ </form>
+</section>
+<section class="page" id="page2">
+ <div id="effectArea">
+  <video id="effectVideo" playsinline muted preload="auto" loop>
+   <source src="new-year-effect.mp4" type="video/mp4">
+  </video>
+  <div class="personal" id="personal">
+   <div class="person" id="person"></div>
+   <p class="poem" id="poem">নতুন ভোরে স্বপ্ন জাগে,<br>সুখের আলো থাকুক আগে।<br>হাসি-আনন্দে কাটুক সারাবছর,<br>তোমার জীবন হোক সুন্দর!</p>
+  </div>
+ </div>
+ <div class="door-stage" id="doorStage">
+  <div class="door left"><span class="ornament">♜</span></div>
+  <div class="door right"><span class="ornament">♜</span></div>
+ </div>
+</section>
+<script>
+const form=document.getElementById('nameForm');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=document.getElementById('nameInput').value.trim();
+ if(!name){document.getElementById('nameInput').focus();return;}
+ document.getElementById('person').textContent=name;
+ document.getElementById('poem').innerHTML='নতুন ভোরে স্বপ্ন জাগে,<br>সুখের আলো থাকুক আগে।<br>হাসি-আনন্দে কাটুক সারাবছর,<br>'+escapeText(name)+'-এর জীবন হোক সুন্দর!';
+ document.getElementById('page1').style.display='none';
+ const page=document.getElementById('page2');page.classList.add('active');
+ setTimeout(()=>{
+  page.classList.add('open');
+  const video=document.getElementById('effectVideo');
+  video.currentTime=0;
+  video.play().catch(()=>{});
+  setTimeout(()=>document.getElementById('personal').classList.add('show'),9700);
+ },100);
+});
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
